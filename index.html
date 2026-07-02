@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5th Sem B.Tech CSE — Time Table</title>
+
+    <!-- ===== EXTERNAL STYLESHEET ===== -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ===== TAILWIND CSS (CDN) ===== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ===== LUCIDE ICONS ===== -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- ===== GOOGLE FONTS ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <!-- REMOVED: <style> tag — all CSS is now in styles.css -->
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <!-- Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Header -->
+        <header class="text-center mb-10 sm:mb-14">
+            <div class="animate-fade-up">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-5 py-2 mb-6">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-xs font-semibold text-sky-400 uppercase tracking-widest">Academic Year 2024-25</span>
+                </div>
+            </div>
+
+            <h1 class="animate-fade-up delay-1 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] mb-4">
+                <span class="font-playfair gradient-text">Class Timetable</span>
+            </h1>
+
+            <p class="animate-fade-up delay-2 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-3">
+                5th Semester — B.Tech Computer Science & Engineering
+            </p>
+
+            <div class="animate-fade-up delay-3 flex flex-wrap items-center justify-center gap-3 mt-6 text-sm">
+                <span class="glass rounded-lg px-4 py-2 flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 text-sky-400"></i>
+                    <span class="text-slate-300">Even Semester</span>
+                </span>
+                <span class="glass rounded-lg px-4 py-2 flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-purple-400"></i>
+                    <span class="text-slate-300">9:00 AM – 5:00 PM</span>
+                </span>
+                <span class="glass rounded-lg px-4 py-2 flex items-center gap-2">
+                    <i data-lucide="building-2" class="w-4 h-4 text-pink-400"></i>
+                    <span class="text-slate-300">Block-C, CSE Dept.</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Current Period Indicator -->
+        <div class="animate-fade-up delay-4 mb-8 no-print">
+            <div id="currentPeriodBar" class="glass-strong rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center">
+                        <i data-lucide="radio" class="w-5 h-5 text-sky-400"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Current Period</div>
+                        <div class="text-white font-semibold" id="currentPeriodText">Loading...</div>
+                    </div>
+                </div>
+                <div class="sm:ml-auto flex items-center gap-2 text-sm text-slate-400">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    <span id="currentTimeText"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timetable Grid -->
+        <div class="animate-fade-up delay-5 timetable-scroll">
+            <div class="glass-strong rounded-3xl p-3 sm:p-5 lg:p-6 shimmer-border min-w-[800px]">
+
+                <!-- Grid Header Row -->
+                <div class="grid grid-cols-[90px_repeat(6,1fr)] gap-2 sm:gap-3 mb-3 sm:mb-4">
+                    <div class="flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
+                            <i data-lucide="grid-3x3" class="w-4 h-4 text-slate-500"></i>
+                        </div>
+                    </div>
+                    <div class="day-header px-3 py-3 text-center">
+                        <div class="text-sm font-bold text-white">Monday</div>
+                        <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Day 1</div>
+                    </div>
+                    <div class="day-header px-3 py-3 text-center">
+                        <div class="text-sm font-bold text-white">Tuesday</div>
+                        <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Day 2</div>
+                    </div>
+                    <div class="day-header px-3 py-3 text-center">
+                        <div class="text-sm font-bold text-white">Wednesday</div>
+                        <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Day 3</div>
+                    </div>
+                    <div class="day-header px-3 py-3 text-center">
+                        <div class="text-sm font-bold text-white">Thursday</div>
+                        <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Day 4</div>
+                    </div>
+                    <div class="day-header px-3 py-3 text-center">
+                        <div class="text-sm font-bold text-white">Friday</div>
+                        <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Day 5</div>
+                    </div>
+                    <div class="day-header px-3 py-3 text-center relative">
+                        <div class="text-sm font-bold text-sky-400">Saturday</div>
+                        <div class="text-[10px] text-sky-500/60 uppercase tracking-wider mt-0.5">Day 6</div>
+                        <div class="absolute -top-1 -right-1 w-2 h-2 bg-sky-400 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Timetable Rows -->
+                <div class="space-y-2 sm:space-y-3" id="timetableBody"></div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="animate-fade-up delay-7 mt-8 sm:mt-10 no-print">
+            <div class="glass-strong rounded-2xl p-5 sm:p-6">
+                <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <i data-lucide="palette" class="w-4 h-4 text-sky-400"></i>
+                    Subject Legend
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3" id="legendContainer"></div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="animate-fade-up delay-8 mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 no-print">
+            <div class="glass rounded-2xl p-4 sm:p-5 text-center">
+                <div class="text-3xl sm:text-4xl font-extrabold text-sky-400 mb-1">5</div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Subjects</div>
+            </div>
+            <div class="glass rounded-2xl p-4 sm:p-5 text-center">
+                <div class="text-3xl sm:text-4xl font-extrabold text-purple-400 mb-1">3</div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Lab Sessions</div>
+            </div>
+            <div class="glass rounded-2xl p-4 sm:p-5 text-center">
+                <div class="text-3xl sm:text-4xl font-extrabold text-orange-400 mb-1">30</div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Hours/Week</div>
+            </div>
+            <div class="glass rounded-2xl p-4 sm:p-5 text-center">
+                <div class="text-3xl sm:text-4xl font-extrabold text-green-400 mb-1">6</div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Working Days</div>
+            </div>
+        </div>
+
+        <!-- Subject Detail Cards -->
+        <div class="animate-fade-up delay-9 mt-8 sm:mt-10 no-print">
+            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 text-sky-400"></i>
+                Subject Details
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="subjectCards"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="animate-fade-up delay-10 mt-12 text-center no-print">
+            <div class="glass rounded-2xl p-6 inline-flex flex-col sm:flex-row items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center">
+                        <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-sm font-bold text-white">B.Tech CSE — 5th Semester</div>
+                        <div class="text-xs text-slate-500">Department of Computer Science & Engineering</div>
+                    </div>
+                </div>
+                <div class="hidden sm:block w-px h-10 bg-white/10"></div>
+                <div class="flex gap-2">
+                    <button onclick="window.print()" class="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-slate-300 px-4 py-2.5 rounded-xl transition-all">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Print
+                    </button>
+                    <button onclick="downloadTimetable()" class="flex items-center gap-2 bg-sky-500 hover:bg-sky-600 text-sm text-white font-medium px-4 py-2.5 rounded-xl transition-all hover:shadow-lg hover:shadow-sky-500/25">
+                        <i data-lucide="download" class="w-4 h-4"></i> Download
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== JAVASCRIPT (unchanged) ===== -->
+    <script>
+    const subjects = {
+        'C':          { short: 'C',         full: 'C Programming',            color: '#0ea5e9', icon: 'code',         professor: 'Dr. R. Sharma',     room: 'Room 301', credits: 4, type: 'Theory' },
+        'C++':        { short: 'C++',       full: 'C++ Programming',          color: '#a855f7', icon: 'braces',       professor: 'Prof. S. Gupta',     room: 'Room 302', credits: 4, type: 'Theory' },
+        'Java':       { short: 'Java',      full: 'Java Programming',         color: '#f97316', icon: 'coffee',       professor: 'Dr. A. Verma',      room: 'Room 303', credits: 4, type: 'Theory' },
+        'C#':         { short: 'C#',        full: 'C# Programming',           color: '#22c55e', icon: 'hash',         professor: 'Prof. K. Mehta',    room: 'Room 304', credits: 4, type: 'Theory' },
+        'Python':     { short: 'Python',    full: 'Python Programming',       color: '#eab308', icon: 'terminal',     professor: 'Dr. P. Singh',      room: 'Room 305', credits: 4, type: 'Theory' },
+        'Break':      { short: 'Break',     full: 'Lunch / Tea Break',        color: '#64748b', icon: 'utensils',     professor: '—',                  room: '—',       credits: 0, type: 'Break'  },
+        'C Lab':      { short: 'C Lab',     full: 'C Programming Lab',        color: '#0ea5e9', icon: 'monitor',      professor: 'Dr. R. Sharma',     room: 'Lab 101', credits: 2, type: 'Lab' },
+        'C++ Lab':    { short: 'C++ Lab',   full: 'C++ Programming Lab',      color: '#a855f7', icon: 'monitor',      professor: 'Prof. S. Gupta',     room: 'Lab 102', credits: 2, type: 'Lab' },
+        'Python Lab': { short: 'Py Lab',    full: 'Python Programming Lab',   color: '#eab308', icon: 'monitor',      professor: 'Dr. P. Singh',      room: 'Lab 103', credits: 2, type: 'Lab' },
+    };
+
+    const timeSlots = [
+        { time: '9:00 – 9:50',  start: 540,  end: 590,  label: 'Period 1' },
+        { time: '10:00 – 10:50', start: 600,  end: 650,  label: 'Period 2' },
+        { time: '11:00 – 11:50', start: 660,  end: 710,  label: 'Period 3' },
+        { time: '12:00 – 12:50', start: 720,  end: 770,  label: 'Period 4' },
+        { time: '1:00 – 1:50',   start: 780,  end: 830,  label: 'Period 5' },
+        { time: '2:00 – 2:50',   start: 840,  end: 890,  label: 'Period 6' },
+        { time: '3:00 – 4:50',   start: 900,  end: 1010, label: 'Period 7' },
+    ];
+
+    const timetable = [
+        ['C',      'Java',    'C#',      'C++',     'Python',  'C'      ],
+        ['C++',    'C',       'Python',  'Java',    'C#',      'Java'   ],
+        ['Java',   'C#',      'C',       'Python',  'C++',     'C++'    ],
+        ['C#',     'Python',  'C++',     'C',       'Java',    'Python' ],
+        ['Break',  'Break',   'Break',   'Break',   'Break',   'Break'  ],
+        ['Python', 'C',       'Java',    'C#',      'C Lab',   'C++'    ],
+        ['C Lab',  'C++ Lab', 'Py Lab',  'C Lab',   'C++ Lab', '—'      ],
+    ];
+
+    function getSubjectClass(name) {
+        if (name.includes('Lab')) return 'subj-lab';
+        if (name === 'Break') return 'subj-break';
+        const map = { 'C': 'subj-c', 'C++': 'subj-cpp', 'Java': 'subj-java', 'C#': 'subj-csharp', 'Python': 'subj-python' };
+        return map[name] || 'subj-break';
+    }
+
+    function renderTimetable() {
+        const body = document.getElementById('timetableBody');
+        const now = new Date();
+        const dayOfWeek = now.getDay();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+        let html = '';
+
+        timeSlots.forEach((slot, rowIdx) => {
+            html += '<div class="grid grid-cols-[90px_repeat(6,1fr)] gap-2 sm:gap-3">';
+            html += `<div class="time-header px-2 py-2 sm:px-3 sm:py-3 flex flex-col items-center justify-center text-center">
+                <div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider font-semibold">${slot.label}</div>
+                <div class="text-xs sm:text-sm text-white font-medium mt-0.5 leading-tight">${slot.time}</div>
+            </div>`;
+
+            timetable[rowIdx].forEach((subjName, colIdx) => {
+                const subj = subjects[subjName] || { short: '—', full: 'Free Period', color: '#334155', icon: 'minus', professor: '—', room: '—', credits: 0, type: 'Free' };
+                const cssClass = getSubjectClass(subjName);
+                const isLab = subjName.includes('Lab');
+                const isBreak = subjName === 'Break';
+                const isFree = subjName === '—';
+                const dayCol = colIdx + 1;
+                const isActiveNow = (dayOfWeek === dayCol && currentMinutes >= slot.start && currentMinutes < slot.end);
+
+                if (isFree) {
+                    html += `<div class="rounded-2xl border border-dashed border-white/5 flex items-center justify-center min-h-[70px] sm:min-h-[80px]">
+                        <span class="text-xs text-slate-600">Free</span>
+                    </div>`;
+                } else if (isBreak) {
+                    html += `<div class="subject-cell ${cssClass} px-3 py-3 sm:px-4 sm:py-4 flex items-center justify-center min-h-[70px] sm:min-h-[80px]"
+                        data-subj="${subjName}" data-row="${rowIdx}" data-col="${colIdx}">
+                        <div class="text-center">
+                            <i data-lucide="${subj.icon}" class="w-5 h-5 mx-auto mb-1" style="color:${subj.color}40"></i>
+                            <div class="text-sm font-semibold text-slate-400">${subj.short}</div>
+                            <div class="text-[10px] text-slate-600 mt-0.5">${slot.time}</div>
+                        </div>
+                    </div>`;
+                } else {
+                    html += `<div class="subject-cell ${cssClass} ${isActiveNow ? 'active-now' : ''} px-3 py-3 sm:px-4 sm:py-4 min-h-[70px] sm:min-h-[80px] flex flex-col justify-between"
+                        data-subj="${subjName}" data-row="${rowIdx}" data-col="${colIdx}"
+                        onmouseenter="showTooltip(event, '${subjName}', ${rowIdx}, ${colIdx})"
+                        onmouseleave="hideTooltip()"
+                        onclick="handleCellClick('${subjName}', ${rowIdx}, ${colIdx})">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:${subj.color}20">
+                                    <i data-lucide="${subj.icon}" class="w-3.5 h-3.5 sm:w-4 sm:h-4" style="color:${subj.color}"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm sm:text-base font-bold" style="color:${subj.color}">${subj.short}</div>
+                                    ${isLab ? '<span class="text-[9px] sm:text-[10px] bg-pink-500/20 text-pink-400 px-1.5 py-0.5 rounded-full font-semibold">LAB</span>' : ''}
+                                </div>
+                            </div>
+                            ${isActiveNow ? '<span class="text-[9px] bg-white/10 text-white px-1.5 py-0.5 rounded-full font-bold animate-pulse">LIVE</span>' : ''}
+                        </div>
+                        <div class="mt-1.5 sm:mt-2 flex items-center gap-1.5 text-[10px] sm:text-xs text-slate-500">
+                            <i data-lucide="map-pin" class="w-3 h-3"></i>
+                            <span>${subj.room}</span>
+                        </div>
+                    </div>`;
+                }
+            });
+            html += '</div>';
+        });
+        body.innerHTML = html;
+        lucide.createIcons();
+    }
+
+    function showTooltip(e, subjName, row, col) {
+        if (subjName === 'Break' || subjName === '—') return;
+        const subj = subjects[subjName];
+        if (!subj) return;
+        const slot = timeSlots[row];
+        const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        const tip = document.getElementById('tooltip');
+        tip.innerHTML = `
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:${subj.color}20">
+                    <i data-lucide="${subj.icon}" class="w-5 h-5" style="color:${subj.color}"></i>
+                </div>
+                <div>
+                    <div class="font-bold text-white text-sm">${subj.full}</div>
+                    <div class="text-xs" style="color:${subj.color}">${subj.type} • ${subj.credits} Credits</div>
+                </div>
+            </div>
+            <div class="space-y-1.5 text-xs">
+                <div class="flex items-center gap-2 text-slate-400"><i data-lucide="user" class="w-3.5 h-3.5"></i>${subj.professor}</div>
+                <div class="flex items-center gap-2 text-slate-400"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${subj.room}</div>
+                <div class="flex items-center gap-2 text-slate-400"><i data-lucide="calendar" class="w-3.5 h-3.5"></i>${days[col]} • ${slot.time}</div>
+            </div>`;
+        lucide.createIcons();
+        const rect = e.currentTarget.getBoundingClientRect();
+        let left = rect.left + rect.width / 2 - 150;
+        let top = rect.bottom + 8;
+        if (left < 10) left = 10;
+        if (left + 300 > window.innerWidth - 10) left = window.innerWidth - 310;
+        if (top + 180 > window.innerHeight) top = rect.top - 180;
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+        tip.classList.add('visible');
+    }
+
+    function hideTooltip() {
+        document.getElementById('tooltip').classList.remove('visible');
+    }
+
+    function handleCellClick(subjName, row, col) {
+        if (subjName === 'Break' || subjName === '—') return;
+        const subj = subjects[subjName];
+        if (!subj) return;
+        const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        const slot = timeSlots[row];
+        const text = `${subj.full}\n${days[col]} | ${slot.time}\n${subj.professor} | ${subj.room}\n${subj.type} • ${subj.credits} Credits`;
+        navigator.clipboard.writeText(text).then(() => {
+            showToast(`📋 Copied: ${subj.full} details!`, 'success');
+        }).catch(() => {
+            showToast(`${subj.full} — ${subj.professor} — ${subj.room}`, 'info');
+        });
+    }
+
+    function renderLegend() {
+        const container = document.getElementById('legendContainer');
+        const items = [
+            { name: 'C Programming',      color: '#0ea5e9' },
+            { name: 'C++ Programming',    color: '#a855f7' },
+            { name: 'Java Programming',   color: '#f97316' },
+            { name: 'C# Programming',     color: '#22c55e' },
+            { name: 'Python Programming', color: '#eab308' },
+            { name: 'Lab Sessions',       color: '#ec4899' },
+            { name: 'Break',              color: '#64748b' },
+        ];
+        container.innerHTML = items.map(item => `
+            <div class="flex items-center gap-2.5 glass rounded-xl px-3 py-2.5 hover:bg-white/5 transition-colors cursor-default">
+                <div class="legend-dot" style="background:${item.color}"></div>
+                <span class="text-xs text-slate-300 font-medium">${item.name}</span>
+            </div>`).join('');
+    }
+
+    function renderSubjectCards() {
+        const container = document.getElementById('subjectCards');
+        const mainSubjects = ['C', 'C++', 'Java', 'C#', 'Python'];
+        container.innerHTML = mainSubjects.map(key => {
+            const s = subjects[key];
+            const labs = Object.keys(subjects).filter(k => k.startsWith(key) && k.includes('Lab'));
+            const hasLab = labs.length > 0;
+            return `
+            <div class="glass rounded-2xl p-5 hover:border-white/20 transition-all group cursor-default" style="border-color:${s.color}15">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110" style="background:${s.color}20">
+                        <i data-lucide="${s.icon}" class="w-6 h-6" style="color:${s.color}"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">${s.full}</h4>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span class="text-xs px-2 py-0.5 rounded-full font-semibold" style="background:${s.color}20;color:${s.color}">${s.type}</span>
+                            <span class="text-xs text-slate-500">${s.credits} Credits</span>
+                            ${hasLab ? '<span class="text-xs px-2 py-0.5 rounded-full font-semibold bg-pink-500/20 text-pink-400">+ Lab</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-2 text-sm">
+                    <div class="flex items-center gap-2.5 text-slate-400">
+                        <i data-lucide="user" class="w-4 h-4" style="color:${s.color}80"></i>
+                        <span>${s.professor}</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-slate-400">
+                        <i data-lucide="map-pin" class="w-4 h-4" style="color:${s.color}80"></i>
+                        <span>${s.room}</span>
+                    </div>
+                    ${hasLab ? `<div class="flex items-center gap-2.5 text-slate-400">
+                        <i data-lucide="monitor" class="w-4 h-4 text-pink-400/60"></i>
+                        <span>Lab: ${subjects[labs[0]].room}</span>
+                    </div>` : ''}
+                </div>
+            </div>`;
+        }).join('');
+        lucide.createIcons();
+    }
+
+    function updateCurrentPeriod() {
+        const now = new Date();
+        const day = now.getDay();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const timeEl = document.getElementById('currentTimeText');
+        const periodEl = document.getElementById('currentPeriodText');
+        timeEl.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        if (day === 0) {
+            periodEl.innerHTML = '<span style="color:#22c55e">Sunday — Holiday 🎉</span>';
+            return;
+        }
+        const col = day - 1;
+        let found = false;
+        for (let i = 0; i < timeSlots.length; i++) {
+            if (mins >= timeSlots[i].start && mins < timeSlots[i].end) {
+                const subjName = timetable[i][col];
+                const subj = subjects[subjName];
+                if (subj && subjName !== '—') {
+                    if (subjName === 'Break') {
+                        periodEl.innerHTML = `<span style="color:#64748b">${subj.full} ☕</span>`;
+                    } else {
+                        periodEl.innerHTML = `<span style="color:${subj.color}">${subj.full}</span> <span class="text-slate-500">— ${subj.room}</span>`;
+                    }
+                } else {
+                    periodEl.textContent = 'Free Period';
+                    periodEl.style.color = '#64748b';
+                }
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            if (mins < timeSlots[0].start) {
+                periodEl.textContent = 'Classes start at 9:00 AM';
+                periodEl.style.color = '#eab308';
+            } else {
+                periodEl.textContent = 'Classes ended for today ✅';
+                periodEl.style.color = '#22c55e';
+            }
+        }
+    }
+
+    function showToast(message, type) {
+        const colors = { success: 'bg-green-500/90 border-green-400/30', error: 'bg-red-500/90 border-red-400/30', info: 'bg-sky-500/90 border-sky-400/30' };
+        const toast = document.createElement('div');
+        toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 ${colors[type]} backdrop-blur-sm border rounded-xl px-5 py-3 text-white text-sm font-medium shadow-2xl z-[200]`;
+        toast.style.animation = 'fadeInUp 0.4s ease, fadeInUp 0.4s ease 2.5s reverse forwards';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    function downloadTimetable() {
+        showToast('📥 Timetable PDF download started!', 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+        renderTimetable();
+        renderLegend();
+        renderSubjectCards();
+        updateCurrentPeriod();
+        setInterval(updateCurrentPeriod, 1000);
+        setInterval(renderTimetable, 60000);
+    });
+    </script>
+</body>
+</html>
